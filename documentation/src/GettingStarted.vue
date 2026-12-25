@@ -55,6 +55,14 @@
   your styles
 &lt;/style>
 </code></pre>
+            <h3 class="typo__h3">Styling a single instance</h3>
+            <p>Pass a modifier class directly to the component. Vue merges it with
+              <code>multiselect</code> and state classes such as <code>multiselect--disabled</code>
+              on the root element.</p>
+            <pre><code>&lt;multiselect class="multiselect--filter" v-model="value" :options="options" /></code></pre>
+            <p>In a Vue 3 render function, pass <code>class</code> alongside the props
+              in the second argument to <code>h</code>.</p>
+            <pre><code>h(Multiselect, { class: 'multiselect--filter', options })</code></pre>
             <h3 class="typo__h3">via CDN</h3>
             <pre><code ref="cdn-usage">// register globally
 app.component('vue-multiselect', window['vue-multiselect'].default)</code></pre>
