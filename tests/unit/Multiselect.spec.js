@@ -1,7 +1,22 @@
-import { shallowMount } from '@vue/test-utils'
+import { mount, shallowMount } from '@vue/test-utils'
+import { h } from 'vue'
 import Multiselect from '@/Multiselect.vue'
 
 describe('Multiselect.vue', () => {
+  test('merges a modifier class from a render function with the root and state classes', () => {
+    const wrapper = mount({
+      render: () => h(Multiselect, {
+        class: 'multiselect--filter',
+        options: [],
+        disabled: true
+      })
+    })
+
+    expect(wrapper.classes()).toEqual(expect.arrayContaining([
+      'multiselect', 'multiselect--filter', 'multiselect--disabled'
+    ]))
+  })
+
   describe(':value', () => {
     test('should work when initial value is null', () => {
       const wrapper = shallowMount(Multiselect, {
